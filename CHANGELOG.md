@@ -8,6 +8,12 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.17 — Holiday gift cards on the home page
+- New "This Year, Gift Yoga" section after the intro, styled after the studio's Instagram post: a
+  stamp-framed class photo with the Altitude Yoga wordmark, a gold "Shop local · Zebulon NC" seal,
+  and a "Buy a gift card" button that opens the gift card checkout
+  (https://shop.altitude.yoga/checkout/altitude/gift). Notes the two-minute self checkout.
+
 ## 1.16 — Class cards reordered, new Pricing photo
 - Home page class cards now run Vinyasa, Power, Climb & Descend, Yoga Sculpt, Descend Yin, Aero: Mat
   Pilates, so photos of the same people (Power and Descend Yin; Yoga Sculpt and Aero) no longer sit
