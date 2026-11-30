@@ -352,13 +352,14 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .gift-seal { position: absolute; right: 0; bottom: 0; width: clamp(110px, 15vw, 170px); height: auto; transform: rotate(-8deg); filter: drop-shadow(0 8px 14px rgba(20, 20, 20, .22)); }
 .gift-seal-face { fill: #c49a5c; }
 .gift-seal-line { fill: none; stroke: #6b4a22; stroke-width: 1.4; opacity: .7; }
-.gift-seal-text { fill: #4a3216; font: 600 19px/1 var(--serif); letter-spacing: .1em; text-transform: uppercase; }
+.gift-seal-text { fill: #4a3216; font: 600 17px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
+.gift-seal-dot { fill: #4a3216; }
 .gift-seal-nc { fill: #4a3216; font: 500 34px/1 var(--serif); letter-spacing: .04em; }
 .gift-copy { display: grid; gap: 18px; justify-items: start; }
 .gift-copy .eyebrow { margin-bottom: 0; }
 .gift-copy h2 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: .95; letter-spacing: -.03em; text-transform: none; }
 .gift-sub { font: 500 12px/1.4 var(--sans); letter-spacing: .22em; }
-.gift-note { max-width: 420px; color: var(--muted); }
+.gift-note { max-width: 470px; color: var(--muted); }
 .gift-copy .btn-row { margin-top: 6px; }
 .gift-time { color: var(--muted); font-size: 11px; letter-spacing: .2em; }
 @media (max-width: 900px) {

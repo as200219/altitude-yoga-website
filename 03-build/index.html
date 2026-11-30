@@ -111,11 +111,17 @@
               </div>
             </div>
             <svg class="gift-seal" viewBox="0 0 200 200" role="img" aria-label="Shop local, Zebulon NC">
-              <defs><path id="gift-seal-ring" d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0" /></defs>
+              <defs>
+                <path id="gift-seal-top" d="M34,100 A66,66 0 0,1 166,100" />
+                <path id="gift-seal-bottom" d="M21,100 A79,79 0 0,0 179,100" />
+              </defs>
               <circle cx="100" cy="100" r="96" class="gift-seal-face" />
-              <circle cx="100" cy="100" r="84" class="gift-seal-line" />
-              <circle cx="100" cy="100" r="46" class="gift-seal-line" />
-              <text class="gift-seal-text"><textPath href="#gift-seal-ring" startOffset="0" textLength="405" lengthAdjust="spacing">Shop local · Zebulon NC ·</textPath></text>
+              <circle cx="100" cy="100" r="86" class="gift-seal-line" />
+              <circle cx="100" cy="100" r="54" class="gift-seal-line" />
+              <text class="gift-seal-text"><textPath href="#gift-seal-top" startOffset="50%" text-anchor="middle">Shop Local</textPath></text>
+              <text class="gift-seal-text"><textPath href="#gift-seal-bottom" startOffset="50%" text-anchor="middle">Zebulon NC</textPath></text>
+              <circle cx="22" cy="100" r="2.6" class="gift-seal-dot" />
+              <circle cx="178" cy="100" r="2.6" class="gift-seal-dot" />
               <text x="100" y="112" text-anchor="middle" class="gift-seal-nc">NC</text>
             </svg>
           </div>
@@ -123,7 +129,7 @@
             <p class="eyebrow">Holiday gift cards</p>
             <h2 id="gift-title">This Year,<br />Gift Yoga</h2>
             <p class="gift-sub">The easiest gift on your list</p>
-            <p class="gift-note">Give the people on your list a practice at Altitude. Shop local in Zebulon, NC.</p>
+            <p class="gift-note">You know who you’ve been wanting to bring. The friend who keeps saying she should try yoga. Your mom, who never does anything just for herself. The person on your list who already has everything.</p>
             <div class="btn-row">
               <a class="btn btn-solid" href="https://shop.altitude.yoga/checkout/altitude/gift" target="_blank" rel="noopener">Buy a gift card</a>
             </div>
