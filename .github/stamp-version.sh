@@ -30,6 +30,7 @@ eastern="$(node -e '
 { IFS= read -r updated; IFS= read -r updated_iso; } <<< "$eastern"
 line="Version ${version} · Updated ${updated}"
 
+asset_tag="${version}-$(git rev-parse --short HEAD)"
 missing=0
 for page in "$site"/*.html; do
   if ! grep -q '<!--site-version-->' "$page"; then
@@ -38,6 +39,9 @@ for page in "$site"/*.html; do
     continue
   fi
   sed -i "s#<!--site-version-->[^<]*<!--/site-version-->#<!--site-version-->${line}<!--/site-version-->#" "$page"
+  # New file names for the stylesheet and scripts on every publish, so phones and browsers
+  # load the new versions instead of a saved copy of the old ones.
+  sed -i -E "s#(href|src)=\"([^\"?]*(styles\.css|script\.js|class-quiz\.js))\"#\1=\"\2?v=${asset_tag}\"#g" "$page"
 done
 [ "$missing" -eq 0 ] || exit 1
 

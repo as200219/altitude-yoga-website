@@ -8,6 +8,11 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.18 — Updates show up right away on phones
+- Each publish gives the stylesheet and scripts a new address, so phones and browsers load the new
+  design instead of a saved copy of the old one (the gift card section showed unstyled on a phone
+  right after 1.17 went live).
+
 ## 1.17 — Holiday gift cards on the home page
 - New "This Year, Gift Yoga" section right under the banner photo, styled after the studio's Instagram post: a
   stamp-framed class photo with the Altitude Yoga wordmark, a gold "Shop local · Zebulon NC" seal,
