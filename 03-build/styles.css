@@ -334,6 +334,39 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .footer-version { max-width: 1060px; margin: 10px auto 0; font-size: 10px; letter-spacing: .2em; opacity: .6; text-align: center; }
 
 /* Tablet & phone */
+/* Holiday gift cards: stamp + seal, after the Instagram post */
+.gift-promo { padding: clamp(64px, 9vw, 120px) 0; background: var(--stone); border-bottom: 1px solid var(--rule); }
+.gift-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; max-width: 1060px; }
+.gift-art { position: relative; padding: 0 clamp(18px, 3vw, 40px) clamp(30px, 4vw, 48px) 0; }
+.gift-stamp-shadow { filter: drop-shadow(0 18px 30px rgba(20, 20, 20, .16)); transform: rotate(-2deg); }
+.gift-stamp {
+  --r: 7px;
+  position: relative;
+  padding: 22px;
+  background: #faf9f5;
+  -webkit-mask: radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)), linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  mask: radial-gradient(var(--r), #0000 98%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)), linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+}
+.gift-stamp > img:first-child { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 70%; }
+.gift-stamp-mark { position: absolute; left: 50%; top: 50%; width: 78%; transform: translate(-50%, -50%); filter: invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, .35)); pointer-events: none; }
+.gift-seal { position: absolute; right: 0; bottom: 0; width: clamp(110px, 15vw, 170px); height: auto; transform: rotate(-8deg); filter: drop-shadow(0 8px 14px rgba(20, 20, 20, .22)); }
+.gift-seal-face { fill: #c49a5c; }
+.gift-seal-line { fill: none; stroke: #6b4a22; stroke-width: 1.4; opacity: .7; }
+.gift-seal-text { fill: #4a3216; font: 600 17px/1 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
+.gift-seal-dot { fill: #4a3216; }
+.gift-seal-nc { fill: #4a3216; font: 500 34px/1 var(--serif); letter-spacing: .04em; }
+.gift-copy { display: grid; gap: 18px; justify-items: start; }
+.gift-copy .eyebrow { margin-bottom: 0; }
+.gift-copy h2 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: .95; letter-spacing: -.03em; text-transform: none; }
+.gift-sub { font: 500 12px/1.4 var(--sans); letter-spacing: .22em; }
+.gift-note { max-width: 470px; color: var(--muted); }
+.gift-copy .btn-row { margin-top: 6px; }
+.gift-time { color: var(--muted); font-size: 11px; letter-spacing: .2em; }
+@media (max-width: 900px) {
+  .gift-inner { grid-template-columns: 1fr; }
+  .gift-art { max-width: 520px; }
+}
+
 @media (max-width: 900px) {
   :root { --header-h: 60px; }
   .site-header { grid-template-columns: auto 1fr; }
