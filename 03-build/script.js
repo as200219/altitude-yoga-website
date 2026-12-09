@@ -149,3 +149,76 @@ menuBtn.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !menu.hidden) setMenu(false); });
 window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
+
+// Intro offer popup: shows once per visitor, after a few seconds or once they scroll a little.
+// Closing it hides it for 14 days; tapping the offer hides it for 60. Add ?intro to a page address to see it right away.
+(() => {
+  const OFFER_URL = 'https://go.mindbodyonline.com/book/app/pricing/bus_11kYocSnjfBhZtcLdB/po_11kYocSnjfBhZPdSLJ';
+  const KEY = 'altitude-intro-offer';
+  const DAY = 86400000;
+  const forced = new URLSearchParams(location.search).has('intro');
+
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } };
+  const remember = (days) => { try { localStorage.setItem(KEY, JSON.stringify({ until: Date.now() + days * DAY })); } catch { /* private mode */ } };
+  const saved = read();
+  if (!forced && saved && saved.until > Date.now()) return;
+
+  const pop = document.createElement('div');
+  pop.className = 'intro-pop';
+  pop.innerHTML = `
+    <div class="intro-pop-backdrop" data-intro-close></div>
+    <div class="intro-pop-card" role="dialog" aria-modal="true" aria-labelledby="intro-pop-title" tabindex="-1">
+      <button type="button" class="intro-pop-close" data-intro-close aria-label="Close">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" /></svg>
+      </button>
+      <div class="intro-pop-photo">
+        <img src="assets/studio/move-reverse-warrior-assist.jpg" alt="" loading="lazy" />
+        <div class="intro-pop-price" aria-hidden="true"><strong>$49</strong><span>2 weeks</span></div>
+      </div>
+      <div class="intro-pop-body">
+        <p class="eyebrow">New student intro offer</p>
+        <h2 id="intro-pop-title">Two Weeks<br /><em>Unlimited</em></h2>
+        <p class="intro-pop-text">Take every class as often as you like for 14 days, all for $49.</p>
+        <a class="btn btn-solid" href="${OFFER_URL}" target="_blank" rel="noopener" data-intro-claim>Claim the offer</a>
+        <button type="button" class="intro-pop-later" data-intro-close>Maybe later</button>
+      </div>
+    </div>`;
+  document.body.append(pop);
+
+  const card = pop.querySelector('.intro-pop-card');
+  const phone = window.matchMedia('(max-width: 700px)');
+  let shown = false;
+  let lastFocus = null;
+
+  function open() {
+    if (shown || document.body.classList.contains('menu-open')) return;
+    shown = true;
+    window.removeEventListener('scroll', onScroll);
+    lastFocus = document.activeElement;
+    pop.classList.add('is-open');
+    if (!phone.matches) card.focus({ preventScroll: true });
+  }
+
+  function close(days = 14) {
+    pop.classList.remove('is-open');
+    if (!forced) remember(days);
+    if (lastFocus && !phone.matches) lastFocus.focus({ preventScroll: true });
+  }
+
+  pop.addEventListener('click', (event) => {
+    if (event.target.closest('[data-intro-claim]')) close(60);
+    else if (event.target.closest('[data-intro-close]')) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && pop.classList.contains('is-open')) close();
+  });
+
+  function onScroll() {
+    const scrolled = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrolled > 0.3) open();
+  }
+
+  if (forced) { setTimeout(open, 300); return; }
+  setTimeout(open, 7000);
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();

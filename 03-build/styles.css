@@ -458,3 +458,75 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .app-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
 .app-shot { margin: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--stone); }
 .app-shot img { display: block; width: 100%; height: auto; }
+
+/* Intro offer popup (built by script.js on every page).
+   Wide screens: centered card over a dimmed page. Phones: a card that slides up from the bottom
+   and leaves the page visible above it. */
+.intro-pop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; visibility: hidden; pointer-events: none; }
+.intro-pop.is-open { visibility: visible; pointer-events: auto; }
+.intro-pop-backdrop { position: absolute; inset: 0; background: rgba(20, 20, 20, .55); opacity: 0; transition: opacity .35s ease; }
+.intro-pop.is-open .intro-pop-backdrop { opacity: 1; }
+.intro-pop-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  width: min(100%, 820px);
+  background: var(--paper);
+  box-shadow: 0 30px 80px rgba(20, 20, 20, .35);
+  opacity: 0;
+  transform: translateY(24px) scale(.98);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.intro-pop-card:focus { outline: none; }
+.intro-pop.is-open .intro-pop-card { opacity: 1; transform: none; }
+.intro-pop-photo { position: relative; min-height: 100%; background: var(--stone); }
+.intro-pop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
+.intro-pop-price {
+  position: absolute;
+  right: -34px;
+  bottom: 30px;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #c49a5c;
+  box-shadow: inset 0 0 0 6px #c49a5c, inset 0 0 0 7.5px rgba(74, 50, 22, .55), 0 10px 20px rgba(20, 20, 20, .25);
+  color: #4a3216;
+  text-align: center;
+  transform: rotate(-8deg);
+}
+.intro-pop-price strong { display: block; font: 400 2.5rem/1 var(--serif); letter-spacing: 0; }
+.intro-pop-price span { display: block; margin-top: 4px; font: 600 9px/1 var(--sans); letter-spacing: .24em; }
+.intro-pop-body { display: grid; align-content: center; gap: 18px; padding: clamp(40px, 5vw, 60px) clamp(32px, 4.5vw, 56px) clamp(36px, 4.5vw, 52px) clamp(52px, 6vw, 72px); }
+.intro-pop-body .eyebrow { margin: 0; }
+.intro-pop-body h2 { font-size: clamp(2.3rem, 4.2vw, 3.3rem); line-height: 1.02; text-transform: none; }
+.intro-pop-body h2 em { font-style: italic; }
+.intro-pop-text { max-width: 34ch; color: var(--muted); }
+.intro-pop-body .btn { justify-self: start; margin-top: 6px; }
+.intro-pop-later { justify-self: start; padding: 0 0 3px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); font: 500 10px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; }
+.intro-pop-later:hover { border-bottom-color: currentColor; }
+.intro-pop-close { position: absolute; top: 10px; right: 10px; z-index: 3; display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.intro-pop-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.4; }
+.intro-pop-close:hover { opacity: .6; }
+
+@media (max-width: 700px) {
+  .intro-pop { place-items: end center; padding: 0 12px calc(12px + var(--safe-bottom)); }
+  .intro-pop-backdrop { background: rgba(20, 20, 20, .25); }
+  .intro-pop-card { grid-template-columns: 112px 1fr; width: min(100%, 480px); transform: translateY(110%); box-shadow: 0 -6px 40px rgba(20, 20, 20, .28); }
+  .intro-pop-price { right: auto; left: 50%; top: 12px; bottom: auto; width: 74px; height: 74px; transform: translateX(-50%) rotate(-8deg); box-shadow: inset 0 0 0 4px #c49a5c, inset 0 0 0 5px rgba(74, 50, 22, .55), 0 6px 12px rgba(20, 20, 20, .25); }
+  .intro-pop-price strong { font-size: 1.6rem; }
+  .intro-pop-price span { margin-top: 2px; font-size: 7px; letter-spacing: .2em; }
+  .intro-pop-body .eyebrow { font-size: 9px; letter-spacing: .2em; }
+  .intro-pop-body { gap: 10px; padding: 20px 44px 20px 20px; }
+  .intro-pop-body h2 { font-size: 1.65rem; }
+  .intro-pop-text { font-size: 11px; line-height: 1.6; }
+  .intro-pop-body .btn { min-height: 40px; padding: 0 18px; margin-top: 2px; }
+  .intro-pop-later { display: none; }
+  .intro-pop-close { top: 4px; right: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-pop-card { transform: none !important; }
+}

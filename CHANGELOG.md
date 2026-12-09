@@ -8,6 +8,14 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.19 — Intro offer popup
+- New popup on every page for the new student intro offer: "Two Weeks Unlimited", $49, with a gold
+  price seal and a "Claim the offer" button that opens the Mindbody checkout
+  (https://go.mindbodyonline.com/book/app/pricing/bus_11kYocSnjfBhZtcLdB/po_11kYocSnjfBhZPdSLJ).
+- It appears after 7 seconds or once a visitor scrolls about a third of the page, centered on
+  computers and as a card along the bottom on phones. Closing it hides it for 14 days; tapping the
+  offer hides it for 60. Add ?intro to any page address to see it right away.
+
 ## 1.18 — Updates show up right away on phones
 - Each publish gives the stylesheet and scripts a new address, so phones and browsers load the new
   design instead of a saved copy of the old one (the gift card section showed unstyled on a phone
