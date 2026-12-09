@@ -12,12 +12,11 @@ Add the entry in the same commit as the change.
 - New popup on the home page for the new student intro offer: "Two Weeks Unlimited", $49, with a
   "Claim the offer" button that opens the Mindbody checkout
   (https://go.mindbodyonline.com/book/app/pricing/bus_11kYocSnjfBhZtcLdB/po_11kYocSnjfBhZPdSLJ).
-- The $49 price is set large with "Just $3.50 a day" and "Less than 3 drop-ins $66" (drop-ins are
-  $22) to show the value.
+- The $49 price is set large with a "Just $3.50 a day" tag centered beside it.
 - The same offer appears as a section, not a popup, on Pricing (under the top photo) and Plan Your
   Visit (under the photo row).
-- The popup opens right after the home page loads, centered on computers and as a card along the bottom
-  on phones. It does not appear on other pages. Closing it hides it for 14 days; tapping the offer
+- The popup opens right after the home page loads, centered over the dimmed page on computers and
+  phones (on phones the photo sits on top). It does not appear on other pages. Closing it hides it for 14 days; tapping the offer
   hides it for 60. Add ?intro to the home page address to see it again.
 
 ## 1.18 — Updates show up right away on phones
