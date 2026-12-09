@@ -481,25 +481,10 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .intro-pop.is-open .intro-pop-card { opacity: 1; transform: none; }
 .intro-pop-photo { position: relative; min-height: 100%; background: var(--stone); }
 .intro-pop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
-.intro-pop-price {
-  position: absolute;
-  right: -34px;
-  bottom: 30px;
-  z-index: 2;
-  display: grid;
-  place-content: center;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: #c49a5c;
-  box-shadow: inset 0 0 0 6px #c49a5c, inset 0 0 0 7.5px rgba(74, 50, 22, .55), 0 10px 20px rgba(20, 20, 20, .25);
-  color: #4a3216;
-  text-align: center;
-  transform: rotate(-8deg);
-}
-.intro-pop-price strong { display: block; font: 400 2.5rem/1 var(--serif); letter-spacing: 0; }
-.intro-pop-price span { display: block; margin-top: 4px; font: 600 9px/1 var(--sans); letter-spacing: .24em; }
-.intro-pop-body { display: grid; align-content: center; gap: 18px; padding: clamp(40px, 5vw, 60px) clamp(32px, 4.5vw, 56px) clamp(36px, 4.5vw, 52px) clamp(52px, 6vw, 72px); }
+.intro-pop-price { display: flex; align-items: baseline; gap: 14px; }
+.intro-pop-price strong { font: 400 clamp(2.6rem, 4.4vw, 3.4rem)/1 var(--serif); letter-spacing: 0; }
+.intro-pop-price span { color: var(--muted); font: 500 10px/1.4 var(--sans); letter-spacing: .22em; }
+.intro-pop-body { display: grid; align-content: center; gap: 18px; padding: clamp(40px, 5vw, 60px) clamp(32px, 4.5vw, 56px) clamp(36px, 4.5vw, 52px) clamp(36px, 5vw, 60px); }
 .intro-pop-body .eyebrow { margin: 0; }
 .intro-pop-body h2 { font-size: clamp(2.3rem, 4.2vw, 3.3rem); line-height: 1.02; text-transform: none; }
 .intro-pop-body h2 em { font-style: italic; }
@@ -515,9 +500,8 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
   .intro-pop { place-items: end center; padding: 0 12px calc(12px + var(--safe-bottom)); }
   .intro-pop-backdrop { background: rgba(20, 20, 20, .25); }
   .intro-pop-card { grid-template-columns: 112px 1fr; width: min(100%, 480px); transform: translateY(110%); box-shadow: 0 -6px 40px rgba(20, 20, 20, .28); }
-  .intro-pop-price { right: auto; left: 50%; top: 12px; bottom: auto; width: 74px; height: 74px; transform: translateX(-50%) rotate(-8deg); box-shadow: inset 0 0 0 4px #c49a5c, inset 0 0 0 5px rgba(74, 50, 22, .55), 0 6px 12px rgba(20, 20, 20, .25); }
-  .intro-pop-price strong { font-size: 1.6rem; }
-  .intro-pop-price span { margin-top: 2px; font-size: 7px; letter-spacing: .2em; }
+  .intro-pop-price strong { font-size: 1.9rem; }
+  .intro-pop-price span { font-size: 9px; }
   .intro-pop-body .eyebrow { font-size: 9px; letter-spacing: .2em; }
   .intro-pop-body { gap: 10px; padding: 20px 44px 20px 20px; }
   .intro-pop-body h2 { font-size: 1.65rem; }

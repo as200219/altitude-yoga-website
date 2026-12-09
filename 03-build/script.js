@@ -150,12 +150,13 @@ menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMe
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !menu.hidden) setMenu(false); });
 window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
 
-// Intro offer popup: shows once per visitor, after a few seconds or once they scroll a little.
-// Closing it hides it for 14 days; tapping the offer hides it for 60. Add ?intro to a page address to see it right away.
+// Intro offer popup: home page only (<body data-intro-offer>), shown shortly after a first visit opens the site.
+// Closing it hides it for 14 days; tapping the offer hides it for 60. Add ?intro to the home page address to see it again.
 (() => {
   const OFFER_URL = 'https://go.mindbodyonline.com/book/app/pricing/bus_11kYocSnjfBhZtcLdB/po_11kYocSnjfBhZPdSLJ';
   const KEY = 'altitude-intro-offer';
   const DAY = 86400000;
+  if (!document.body.hasAttribute('data-intro-offer')) return;
   const forced = new URLSearchParams(location.search).has('intro');
 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } };
@@ -173,12 +174,12 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
       </button>
       <div class="intro-pop-photo">
         <img src="assets/studio/move-reverse-warrior-assist.jpg" alt="" loading="lazy" />
-        <div class="intro-pop-price" aria-hidden="true"><strong>$49</strong><span>2 weeks</span></div>
       </div>
       <div class="intro-pop-body">
         <p class="eyebrow">New student intro offer</p>
         <h2 id="intro-pop-title">Two Weeks<br /><em>Unlimited</em></h2>
-        <p class="intro-pop-text">Take every class as often as you like for 14 days, all for $49.</p>
+        <p class="intro-pop-price"><strong>$49</strong><span>Intro price</span></p>
+        <p class="intro-pop-text">Take every class as often as you like for 14 days.</p>
         <a class="btn btn-solid" href="${OFFER_URL}" target="_blank" rel="noopener" data-intro-claim>Claim the offer</a>
         <button type="button" class="intro-pop-later" data-intro-close>Maybe later</button>
       </div>
@@ -193,7 +194,6 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
   function open() {
     if (shown || document.body.classList.contains('menu-open')) return;
     shown = true;
-    window.removeEventListener('scroll', onScroll);
     lastFocus = document.activeElement;
     pop.classList.add('is-open');
     if (!phone.matches) card.focus({ preventScroll: true });
@@ -213,12 +213,5 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
     if (event.key === 'Escape' && pop.classList.contains('is-open')) close();
   });
 
-  function onScroll() {
-    const scrolled = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (scrolled > 0.3) open();
-  }
-
-  if (forced) { setTimeout(open, 300); return; }
-  setTimeout(open, 7000);
-  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(open, forced ? 300 : 1200);
 })();
