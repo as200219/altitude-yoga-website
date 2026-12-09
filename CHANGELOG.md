@@ -8,6 +8,22 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.19 — Intro offer popup
+- New popup on the home page for the new student intro offer: "Two Weeks Unlimited", $49, with a
+  "Claim the offer" button that opens the Mindbody checkout
+  (https://go.mindbodyonline.com/book/app/pricing/bus_11kYocSnjfBhZtcLdB/po_11kYocSnjfBhZPdSLJ).
+- The $49 price is set large with a "Just $3.50 a day" tag centered beside it.
+- The same offer appears as a section, not a popup, on Pricing (under the top photo) and Plan Your
+  Visit (under the photo row).
+- The popup opens right after the home page loads, centered over the dimmed page on computers and
+  phones (on phones the photo sits on top). It does not appear on other pages. Closing it hides it for 14 days; tapping the offer
+  hides it for 60. Add ?intro to the home page address to see it again.
+
+## 1.18 — Updates show up right away on phones
+- Each publish gives the stylesheet and scripts a new address, so phones and browsers load the new
+  design instead of a saved copy of the old one (the gift card section showed unstyled on a phone
+  right after 1.17 went live).
+
 ## 1.17 — Holiday gift cards on the home page
 - New "This Year, Gift Yoga" section right under the banner photo, styled after the studio's Instagram post: a
   stamp-framed class photo with the Altitude Yoga wordmark, a gold "Shop local · Zebulon NC" seal,

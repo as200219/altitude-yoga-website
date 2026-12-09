@@ -458,3 +458,79 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .app-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; }
 .app-shot { margin: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 14px; background: var(--stone); }
 .app-shot img { display: block; width: 100%; height: auto; }
+
+/* Intro offer popup (built by script.js on every page).
+   Wide screens: centered card over a dimmed page. Phones: a card that slides up from the bottom
+   and leaves the page visible above it. */
+.intro-pop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; visibility: hidden; pointer-events: none; }
+.intro-pop.is-open { visibility: visible; pointer-events: auto; }
+.intro-pop-backdrop { position: absolute; inset: 0; background: rgba(20, 20, 20, .55); opacity: 0; transition: opacity .35s ease; }
+.intro-pop.is-open .intro-pop-backdrop { opacity: 1; }
+.intro-pop-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  width: min(100%, 820px);
+  background: var(--paper);
+  box-shadow: 0 30px 80px rgba(20, 20, 20, .35);
+  opacity: 0;
+  transform: translateY(24px) scale(.98);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.intro-pop-card:focus { outline: none; }
+.intro-pop.is-open .intro-pop-card { opacity: 1; transform: none; }
+.intro-pop-photo { position: relative; min-height: 100%; background: var(--stone); }
+.intro-pop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
+.intro-pop-body { display: grid; align-content: center; gap: 18px; padding: clamp(40px, 5vw, 60px) clamp(32px, 4.5vw, 56px) clamp(36px, 4.5vw, 52px) clamp(36px, 5vw, 60px); }
+.intro-pop-body .eyebrow { margin: 0; }
+.intro-pop-body h2 { font-size: clamp(2.3rem, 4.2vw, 3.3rem); line-height: 1.02; text-transform: none; }
+.intro-pop-body h2 em { font-style: italic; }
+.intro-pop-text { max-width: 34ch; color: var(--muted); }
+.intro-pop-body .btn { justify-self: start; margin-top: 6px; }
+.intro-pop-later { justify-self: start; padding: 0 0 3px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); font: 500 10px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; }
+.intro-pop-later:hover { border-bottom-color: currentColor; }
+.intro-pop-close { position: absolute; top: 10px; right: 10px; z-index: 3; display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.intro-pop-close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.4; }
+.intro-pop-close:hover { opacity: .6; }
+
+@media (max-width: 700px) {
+  .intro-pop { padding: 20px 18px calc(20px + var(--safe-bottom)); }
+  .intro-pop-card { grid-template-columns: 1fr; width: min(100%, 420px); max-height: 100%; overflow-y: auto; }
+  .intro-pop-photo { min-height: 0; height: clamp(150px, 26vh, 220px); }
+  .intro-pop-photo img { object-position: 60% 30%; }
+  .intro-pop-close { top: 8px; right: 8px; background: var(--paper); border-radius: 50%; width: 36px; height: 36px; }
+  .intro-pop .intro-deal { --price: 3rem; gap: 14px; }
+  .intro-pop .intro-deal-tag { padding: 5px 9px; font-size: 9px; }
+  .intro-pop   .intro-pop-body .eyebrow { font-size: 9px; letter-spacing: .2em; }
+  .intro-pop-body { gap: 12px; padding: 24px 24px 26px; }
+  .intro-pop-body h2 { font-size: 2rem; }
+  .intro-pop-text { font-size: 11px; line-height: 1.6; }
+  .intro-pop-body .btn { min-height: 40px; padding: 0 18px; margin-top: 2px; }
+  .intro-pop-later { margin-top: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-pop-card { transform: none !important; }
+}
+
+/* Intro offer price block (popup and the Pricing / Plan Your Visit sections) */
+.intro-deal { --price: clamp(3.4rem, 6vw, 4.6rem); display: flex; align-items: center; gap: 18px; }
+.intro-deal-price { font: 400 var(--price)/.9 var(--serif); letter-spacing: -.01em; }
+/* The digits sit low in the type box, so nudge the tag down to line up with their middle */
+.intro-deal-tag { margin-top: calc(var(--price) * .4); white-space: nowrap; }
+.intro-deal-tag { padding: 6px 10px 5px; background: var(--ink); color: var(--paper); font: 600 10px/1 var(--sans); letter-spacing: .2em; }
+
+/* Intro offer section on Pricing and Plan Your Visit */
+.intro-offer { padding: clamp(56px, 8vw, 104px) 0; background: var(--stone); border-block: 1px solid var(--rule); }
+.intro-offer-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(36px, 6vw, 88px); align-items: center; max-width: 1000px; }
+.intro-offer-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% center; box-shadow: 0 18px 40px rgba(20, 20, 20, .14); }
+.intro-offer-copy { display: grid; gap: 20px; justify-items: start; }
+.intro-offer-copy .eyebrow { margin: 0; }
+.intro-offer-copy h2 { font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1; text-transform: none; }
+.intro-offer-copy h2 em { font-style: italic; }
+.intro-offer-text { max-width: 38ch; color: var(--muted); }
+.intro-offer-copy .btn { margin-top: 4px; }
+@media (max-width: 760px) {
+  .intro-offer-inner { grid-template-columns: 1fr; }
+  .intro-offer-photo { aspect-ratio: 4 / 3; }
+}
