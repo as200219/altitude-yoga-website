@@ -178,7 +178,7 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
       <div class="intro-pop-body">
         <p class="eyebrow">New student intro offer</p>
         <h2 id="intro-pop-title">Two Weeks<br /><em>Unlimited</em></h2>
-        <p class="intro-pop-price"><strong>$49</strong><span>Intro price</span></p>
+        <div class="intro-deal"><strong class="intro-deal-price">$49</strong><span class="intro-deal-notes"><span class="intro-deal-tag">Just $3.50 a day</span><span class="intro-deal-compare">Less than 3 drop-ins <s>$66</s></span></span></div>
         <p class="intro-pop-text">Take every class as often as you like for 14 days.</p>
         <a class="btn btn-solid" href="${OFFER_URL}" target="_blank" rel="noopener" data-intro-claim>Claim the offer</a>
         <button type="button" class="intro-pop-later" data-intro-close>Maybe later</button>

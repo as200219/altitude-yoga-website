@@ -481,9 +481,6 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .intro-pop.is-open .intro-pop-card { opacity: 1; transform: none; }
 .intro-pop-photo { position: relative; min-height: 100%; background: var(--stone); }
 .intro-pop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
-.intro-pop-price { display: flex; align-items: baseline; gap: 14px; }
-.intro-pop-price strong { font: 400 clamp(2.6rem, 4.4vw, 3.4rem)/1 var(--serif); letter-spacing: 0; }
-.intro-pop-price span { color: var(--muted); font: 500 10px/1.4 var(--sans); letter-spacing: .22em; }
 .intro-pop-body { display: grid; align-content: center; gap: 18px; padding: clamp(40px, 5vw, 60px) clamp(32px, 4.5vw, 56px) clamp(36px, 4.5vw, 52px) clamp(36px, 5vw, 60px); }
 .intro-pop-body .eyebrow { margin: 0; }
 .intro-pop-body h2 { font-size: clamp(2.3rem, 4.2vw, 3.3rem); line-height: 1.02; text-transform: none; }
@@ -500,8 +497,10 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
   .intro-pop { place-items: end center; padding: 0 12px calc(12px + var(--safe-bottom)); }
   .intro-pop-backdrop { background: rgba(20, 20, 20, .25); }
   .intro-pop-card { grid-template-columns: 112px 1fr; width: min(100%, 480px); transform: translateY(110%); box-shadow: 0 -6px 40px rgba(20, 20, 20, .28); }
-  .intro-pop-price strong { font-size: 1.9rem; }
-  .intro-pop-price span { font-size: 9px; }
+  .intro-pop .intro-deal { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .intro-pop .intro-deal-price { font-size: 2.6rem; }
+  .intro-pop .intro-deal-tag { padding: 5px 8px; font-size: 8.5px; }
+  .intro-pop .intro-deal-compare { font-size: 8.5px; }
   .intro-pop-body .eyebrow { font-size: 9px; letter-spacing: .2em; }
   .intro-pop-body { gap: 10px; padding: 20px 44px 20px 20px; }
   .intro-pop-body h2 { font-size: 1.65rem; }
@@ -513,4 +512,27 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-pop-card { transform: none !important; }
+}
+
+/* Intro offer price block (popup and the Pricing / Plan Your Visit sections) */
+.intro-deal { display: flex; align-items: center; gap: 18px; }
+.intro-deal-price { font: 400 clamp(3.4rem, 6vw, 4.6rem)/.9 var(--serif); letter-spacing: -.01em; }
+.intro-deal-notes { display: grid; justify-items: start; gap: 8px; white-space: nowrap; }
+.intro-deal-tag { padding: 6px 10px 5px; background: var(--ink); color: var(--paper); font: 600 10px/1 var(--sans); letter-spacing: .2em; }
+.intro-deal-compare { color: var(--muted); font: 500 10px/1.3 var(--sans); letter-spacing: .18em; }
+.intro-deal-compare s { margin-left: 4px; color: var(--ink); text-decoration-thickness: 1.5px; }
+
+/* Intro offer section on Pricing and Plan Your Visit */
+.intro-offer { padding: clamp(56px, 8vw, 104px) 0; background: var(--stone); border-block: 1px solid var(--rule); }
+.intro-offer-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(36px, 6vw, 88px); align-items: center; max-width: 1000px; }
+.intro-offer-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% center; box-shadow: 0 18px 40px rgba(20, 20, 20, .14); }
+.intro-offer-copy { display: grid; gap: 20px; justify-items: start; }
+.intro-offer-copy .eyebrow { margin: 0; }
+.intro-offer-copy h2 { font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1; text-transform: none; }
+.intro-offer-copy h2 em { font-style: italic; }
+.intro-offer-text { max-width: 38ch; color: var(--muted); }
+.intro-offer-copy .btn { margin-top: 4px; }
+@media (max-width: 760px) {
+  .intro-offer-inner { grid-template-columns: 1fr; }
+  .intro-offer-photo { aspect-ratio: 4 / 3; }
 }
