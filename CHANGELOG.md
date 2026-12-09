@@ -8,6 +8,14 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.20 — Intro offer stays easy to find
+- Home page: the intro offer section (same as Pricing) now sits after the class temperatures, before
+  Plan Your Visit.
+- Home page: a small "New here? 2 weeks unlimited $49" button in the bottom corner that goes
+  straight to the intro offer checkout. It shows once the popup is closed (or right away for visitors
+  who already closed it), stays on the page, and hides while the popup is open or while the offer
+  section is on screen.
+
 ## 1.19 — Intro offer popup
 - New popup on the home page for the new student intro offer: "Two Weeks Unlimited", $49, with a
   "Claim the offer" button that opens the Mindbody checkout

@@ -150,8 +150,11 @@ menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMe
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !menu.hidden) setMenu(false); });
 window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
 
-// Intro offer popup: home page only (<body data-intro-offer>), shown shortly after a first visit opens the site.
-// Closing it hides it for 14 days; tapping the offer hides it for 60. Add ?intro to the home page address to see it again.
+// Intro offer on the home page (<body data-intro-offer>):
+// - a popup that opens shortly after a first visit; closing it hides it for 14 days, tapping the offer for 60
+//   (add ?intro to the home page address to see it again);
+// - a small "$49 intro offer" button in the corner that always stays once the popup is out of the way, and goes
+//   straight to checkout. It hides while the popup is open or while the home page offer section is on screen.
 (() => {
   const OFFER_URL = 'https://go.mindbodyonline.com/book/app/pricing/bus_11kYocSnjfBhZtcLdB/po_11kYocSnjfBhZPdSLJ';
   const KEY = 'altitude-intro-offer';
@@ -162,8 +165,31 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } };
   const remember = (days) => { try { localStorage.setItem(KEY, JSON.stringify({ until: Date.now() + days * DAY })); } catch { /* private mode */ } };
   const saved = read();
-  if (!forced && saved && saved.until > Date.now()) return;
+  const showPopup = forced || !(saved && saved.until > Date.now());
 
+  // Corner button
+  const pill = document.createElement('a');
+  pill.className = 'intro-pill';
+  pill.href = OFFER_URL;
+  pill.target = '_blank';
+  pill.rel = 'noopener';
+  pill.innerHTML = '<span class="intro-pill-new">New here?</span><span class="intro-pill-offer">2 weeks unlimited <strong>$49</strong></span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>';
+  pill.setAttribute('aria-label', 'New student intro offer: two weeks unlimited for $49');
+  document.body.append(pill);
+
+  let ready = !showPopup;
+  let sectionInView = false;
+  let popOpen = false;
+  const updatePill = () => pill.classList.toggle('is-visible', ready && !sectionInView && !popOpen && !document.body.classList.contains('menu-open'));
+  new MutationObserver(updatePill).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  const section = document.querySelector('#intro-offer');
+  if (section && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { sectionInView = entry.isIntersecting; updatePill(); }).observe(section);
+  }
+  updatePill();
+  if (!showPopup) return;
+
+  // Popup
   const pop = document.createElement('div');
   pop.className = 'intro-pop';
   pop.innerHTML = `
@@ -188,12 +214,13 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
 
   const card = pop.querySelector('.intro-pop-card');
   const phone = window.matchMedia('(max-width: 700px)');
-  let shown = false;
   let lastFocus = null;
 
   function open() {
-    if (shown || document.body.classList.contains('menu-open')) return;
-    shown = true;
+    if (popOpen) return;
+    if (document.body.classList.contains('menu-open')) { ready = true; updatePill(); return; }
+    popOpen = true;
+    updatePill();
     lastFocus = document.activeElement;
     pop.classList.add('is-open');
     if (!phone.matches) card.focus({ preventScroll: true });
@@ -201,6 +228,9 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
 
   function close(days = 14) {
     pop.classList.remove('is-open');
+    popOpen = false;
+    ready = true;
+    updatePill();
     if (!forced) remember(days);
     if (lastFocus && !phone.matches) lastFocus.focus({ preventScroll: true });
   }
@@ -210,7 +240,7 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { 
     else if (event.target.closest('[data-intro-close]')) close();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && pop.classList.contains('is-open')) close();
+    if (event.key === 'Escape' && popOpen) close();
   });
 
   setTimeout(open, forced ? 300 : 1200);
