@@ -8,6 +8,11 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.21 — Packages are not shared between studios
+- Pricing page FAQ: "If I buy a package at Align or Altitude, are they linked?" now says no. Drop-ins
+  and class packs can only be used at the studio where they were bought; the Altitude & Align Silver
+  and Gold memberships cover both studios. The old answer wrongly said packages carry over.
+
 ## 1.20 — Intro offer stays easy to find
 - Home page: the intro offer section (same as Pricing) now sits after the class temperatures, before
   Plan Your Visit.
