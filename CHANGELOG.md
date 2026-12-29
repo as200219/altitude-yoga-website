@@ -8,6 +8,9 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.23 — Click tracking on
+- Google Analytics is now recording visits and booking, membership, intro offer, call and directions clicks.
+
 ## 1.22 — Booking link fix, search setup, click tracking
 - Each "Become a member" button now opens that membership's own purchase page.
 - "Book now" now opens Altitude's own Mindbody page. The old link sent computers to Mindbody's general
