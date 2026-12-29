@@ -9,8 +9,9 @@ Bump the minor (1.x) for content and design changes, the major for a new site st
 Add the entry in the same commit as the change.
 
 ## 1.22 — Booking link fix, search setup, click tracking
-- "Book now" and "Become a member" now open Altitude's own Mindbody page. The old link sent computers
-  to Mindbody's general homepage and asked phones to install the app.
+- Each "Become a member" button now opens that membership's own purchase page.
+- "Book now" now opens Altitude's own Mindbody page. The old link sent computers to Mindbody's general
+  homepage and asked phones to install the app.
 - Search: sitemap, robots.txt, preferred-address tags, link previews, and fuller business details.
 - Click tracking for Google Analytics (`03-build/assets/analytics.js`), off until the measurement ID
   is filled in.

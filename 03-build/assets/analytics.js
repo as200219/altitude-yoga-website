@@ -12,8 +12,9 @@ function clickEvent(link) {
   if (url.startsWith('tel:')) return 'phone_click';
   if (url.startsWith('mailto:')) return 'email_click';
   if (/mindbodyonline\.com|mndbdy\.ly/.test(url)) {
-    if (/go\.mindbodyonline\.com\/book\/app\/pricing/.test(url)) return 'intro_offer_click';
-    if (/member/i.test(text)) return 'membership_click';
+    // Mindbody purchase pages: cntr_ is a membership, po_ is the intro offer.
+    if (/\/cntr_/.test(url) || /member/i.test(text)) return 'membership_click';
+    if (/\/po_/.test(url)) return 'intro_offer_click';
     if (/^buy/i.test(text)) return 'pack_click';
     return 'book_click';
   }
