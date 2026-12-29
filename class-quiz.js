@@ -9,7 +9,7 @@
   /* ---------- QUIZ CONTENT ---------- */
 
   // Where "Book a class" goes: the studio's live Mindbody schedule (same link as "Book now").
-  var SCHEDULE_URL = "https://get.mndbdy.ly/mBLZj3Mfx7b";
+  var SCHEDULE_URL = "https://www.mindbodyonline.com/explore/locations/altitude-yoga";
 
   // Tie-break order: earlier = wins ties (gentlest first).
   var ORDER = ["cd", "vin", "yin", "aero", "sculpt", "power"];

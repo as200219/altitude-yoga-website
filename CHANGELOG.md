@@ -8,6 +8,13 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.22 — Booking link fix, search setup, click tracking
+- "Book now" and "Become a member" now open Altitude's own Mindbody page. The old link sent computers
+  to Mindbody's general homepage and asked phones to install the app.
+- Search: sitemap, robots.txt, preferred-address tags, link previews, and fuller business details.
+- Click tracking for Google Analytics (`03-build/assets/analytics.js`), off until the measurement ID
+  is filled in.
+
 ## 1.21 — Packages are not shared between studios
 - Pricing page FAQ: "If I buy a package at Align or Altitude, are they linked?" now says no. Drop-ins
   and class packs can only be used at the studio where they were bought; the Altitude & Align Silver
