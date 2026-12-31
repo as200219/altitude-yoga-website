@@ -8,6 +8,11 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.25 — Gift cards move to Pricing
+- Home page: the holiday gift card section ("This Year, Gift Yoga") is removed now that the holidays are over.
+- Pricing page: new "Give the gift of yoga" section before the closing "Ready to find your fit?" band, with a
+  "Buy a gift card" button that opens the gift card checkout (https://shop.altitude.yoga/checkout/altitude/gift).
+
 ## 1.24 — Centerline class
 - Home page class cards and Plan Your Visit class list: add Centerline, the studio's fusion of mat Pilates and vinyasa yoga. The home page card uses a shorter description.
 
