@@ -21,9 +21,9 @@
       desc: "The perfect blend of movement and stillness. You’ll move through a slow vinyasa before slowing down with long, restorative holds."
     },
     vin: {
-      name: "Vinyasa",
+      name: "Altitude Flow",
       tag: "You like to keep things moving. Breath leads, body follows.",
-      desc: "Link breath to movement by continuously moving from one posture to the next."
+      desc: "An energizing, vinyasa-inspired yoga flow built for strength, mobility, and rhythmic movement. Expect steady sequences and smooth transitions with an emphasis on core strength, balance, and flexibility. Options are offered throughout to dial the intensity up or down, and every class finishes with a grounded wind-down."
     },
     yin: {
       name: "Descend Yin",
