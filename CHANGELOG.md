@@ -8,6 +8,9 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.27 — Vinyasa becomes Altitude Flow
+- The Vinyasa class is now named Altitude Flow on the home page class card, Plan Your Visit class list, class finder results, search and social descriptions, and the source copy file. The home page card uses the first sentence of the new description.
+
 ## 1.26 — Fonts match Align
 - Headings use IvyPresto Display and all other text uses Neue Haas Grotesk, from the same Adobe Fonts
   kit as the Align site. Large headline letter spacing is slightly looser to suit the new font.
