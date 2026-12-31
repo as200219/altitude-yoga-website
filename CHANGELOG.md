@@ -8,6 +8,9 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.24 — Centerline class
+- Home page class cards and Plan Your Visit class list: add Centerline, the studio's fusion of mat Pilates and vinyasa yoga.
+
 ## 1.23 — Click tracking on
 - Google Analytics is now recording visits and booking, membership, intro offer, call and directions clicks.
 
