@@ -50,3 +50,4 @@ This folder is the conversation record for the page's visual direction. We can c
 | 2026-09-23 | Type | Playfair Display for headings/prices/quotes, Helvetica for everything else, all caps throughout. Times New Roman is the serif fallback. | Approved |
 | 2026-09-23 | Palette | Paper #EEECE6, stone #DCD8CF, sage #B7BAAD, earth #5F5346, ink #141414. Photography in black and white. | Working |
 | 2026-09-23 | Inspo board | Used for reference only; never placed on the site. | Approved |
+| 2026-12-31 | Type | IvyPresto Display for headings/prices/quotes, Neue Haas Grotesk for everything else (Adobe Fonts kit shared with Align) | Matches the Align site |

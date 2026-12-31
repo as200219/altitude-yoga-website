@@ -8,6 +8,10 @@ computer says "Local preview · not published" instead.
 Bump the minor (1.x) for content and design changes, the major for a new site structure.
 Add the entry in the same commit as the change.
 
+## 1.26 — Fonts match Align
+- Headings use IvyPresto Display and all other text uses Neue Haas Grotesk, from the same Adobe Fonts
+  kit as the Align site. Large headline letter spacing is slightly looser to suit the new font.
+
 ## 1.25 — Gift cards move to Pricing
 - Home page: the holiday gift card section ("This Year, Gift Yoga") is removed now that the holidays are over.
 - Pricing page: new "Give the gift of yoga" section before the closing "Ready to find your fit?" band, with a

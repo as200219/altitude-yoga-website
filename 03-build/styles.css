@@ -1,5 +1,5 @@
 /* Altitude Yoga — home page
-   Type: Playfair Display (display) + Helvetica (UI/body), all caps.
+   Type: IvyPresto Display (display) + Neue Haas Grotesk (UI/body), same Adobe Fonts kit as Align, all caps.
    Logos: altitude-wordmark.png / altitude-oval.png are black; .invert makes them white. */
 
 :root {
@@ -8,8 +8,8 @@
   --ink: #141414;
   --muted: #5d5b55;
   --rule: rgba(20, 20, 20, .85);
-  --serif: 'Playfair Display', 'Times New Roman', Times, serif;
-  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'ivypresto-display', Cormorant, Georgia, serif;
+  --sans: 'neue-haas-grotesk-text', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1120px;
   --header-h: 72px;
@@ -142,7 +142,7 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .about-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 .visit-hero-photo { width: min(100% - var(--gutter) * 2, 1280px); height: clamp(280px, 42vw, 560px); margin: 0 auto clamp(56px, 8vw, 110px); overflow: hidden; }
 .visit-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
-.page-heading h1 { max-width: 800px; margin-bottom: 26px; font: 400 clamp(3.6rem, 9vw, 8rem)/.94 var(--serif); letter-spacing: -.03em; text-transform: none; }
+.page-heading h1 { max-width: 800px; margin-bottom: 26px; font: 400 clamp(3.6rem, 9vw, 8rem)/.94 var(--serif); letter-spacing: 0; text-transform: none; }
 .lead { max-width: 620px; color: var(--muted); font-size: 1.05rem; line-height: 1.7; text-transform: none; }
 .story { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; padding: clamp(56px, 8vw, 110px) 0; border-top: 1px solid var(--rule); }
 .story h2, .location-band h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
@@ -172,7 +172,7 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .booking-cta h2 { font-size: clamp(2.8rem, 6vw, 5rem); }
 .booking-cta p:not(.eyebrow) { max-width: 560px; color: var(--muted); }
 .membership-hero { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(48px, 7vw, 88px); text-align: center; }
-.membership-hero h1 { margin-bottom: 24px; font: 400 clamp(3rem, 7vw, 6.5rem)/.95 var(--serif); letter-spacing: -.03em; text-transform: none; }
+.membership-hero h1 { margin-bottom: 24px; font: 400 clamp(3rem, 7vw, 6.5rem)/.95 var(--serif); letter-spacing: 0; text-transform: none; }
 .membership-hero .lead { margin-inline: auto; }
 .membership-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .membership-photo { height: clamp(320px, 70vw, 990px); margin-bottom: clamp(28px, 5vw, 58px); overflow: hidden; }
@@ -208,7 +208,7 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .btn-light { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .aq-eyebrow { margin: 0 0 14px; color: var(--muted); font: 500 10px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
 .aq-accent { color: var(--accent-dark); }
-.aq-display, .aq-heading { margin: 0 0 20px; font: 400 clamp(2.2rem, 5vw, 4.2rem)/.98 var(--serif); letter-spacing: -.02em; }
+.aq-display, .aq-heading { margin: 0 0 20px; font: 400 clamp(2.2rem, 5vw, 4.2rem)/.98 var(--serif); letter-spacing: 0; }
 .aq-heading { font-size: clamp(1.8rem, 3vw, 2.8rem); }
 .aq-lede, .aq-tagline, .aq-desc { color: var(--muted); line-height: 1.7; }
 .aq-small { margin-top: 16px; color: var(--muted); font: 500 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
@@ -485,7 +485,7 @@ h3 { font-size: 1.1rem; letter-spacing: .06em; }
 .intro-deal-price { font: 400 var(--price)/.9 var(--serif); letter-spacing: -.01em; }
 /* The digits sit low in the type box, so nudge the tag down to line up with their middle */
 .intro-deal-tag { margin-top: calc(var(--price) * .4); white-space: nowrap; }
-.intro-deal-tag { padding: 6px 10px 5px; background: var(--ink); color: var(--paper); font: 600 10px/1 var(--sans); letter-spacing: .2em; }
+.intro-deal-tag { padding: 6px 10px 5px; background: var(--ink); color: var(--paper); font: 500 10px/1 var(--sans); letter-spacing: .2em; }
 
 /* Intro offer section on Pricing and Plan Your Visit */
 .intro-offer { padding: clamp(56px, 8vw, 104px) 0; background: var(--stone); border-block: 1px solid var(--rule); }
